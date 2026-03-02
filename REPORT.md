@@ -14,7 +14,7 @@
 | 3 | มี Token ถูกต้อง | 200 + data | 200 + data | ✅ | `GET /api/tasks/` พร้อม `Authorization: Bearer <valid_token>` → middleware verify สำเร็จ ได้รับ tasks data กลับมา |
 | 4 | Token Invalid | 401 | 401 | ✅ | `GET /api/tasks/` พร้อม `Authorization: Bearer invalid.token.here` → middleware `jwt.verify()` throw error → return `401 Invalid Token` |
 | 5 | Forbidden (403) | 403 | 403 | ✅ | `PUT /api/tasks/:id` โดย member ที่ไม่ใช่เจ้าของ task → route handler ตรวจ `owner_id !== req.user.sub` และ `role !== 'admin'` → return `403 Forbidden` |
-| 6 | Admin access | 200 | 200 | ❌ | `GET /api/users/` ด้วย token ที่มี `role: 'admin'` → middleware `requireRole('admin')` ผ่าน → ได้รับรายชื่อ users ทั้งหมด status 200 |
+| 6 | Admin access | 200 | 200 | ✅ | `GET /api/users/` ด้วย token ที่มี `role: 'admin'` → middleware `requireRole('admin')` ผ่าน → ได้รับรายชื่อ users ทั้งหมด status 200 |
 | 7 | Rate Limit | 429 | 429 | ✅ | ส่ง request ไปที่ `/api/auth/login` มากกว่า 5 ครั้งต่อนาที → Nginx `limit_req zone=auth_limit` ทำงาน → return `429 Too Many Requests` |
 | 8 | SQL Injection | Safe | Safe | ✅ | ส่ง `email: "' OR 1=1 --"` ใน login → ใช้ parameterized query (`$1`) ป้องกัน injection ได้ → ไม่มี data leak, ได้ 401 ปกติ |
 

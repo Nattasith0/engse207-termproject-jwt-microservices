@@ -12,9 +12,9 @@ CREATE TABLE IF NOT EXISTS auth_users (
 -- ข้อมูลทดสอบ (password: "password123" → bcrypt hash)
 INSERT INTO auth_users (user_id, email, password_hash, role) VALUES
   ('user-001', 'alice@example.com',
-   '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'member'),
+   '$2a$10$6mPtDP.kOXLWWbn2oMykpOLriZUWuSj5Mc26CvkcpmgL5EJlanIo2', 'member'),
   ('user-002', 'bob@example.com',
-   '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'member'),
+   '$2a$10$6mPtDP.kOXLWWbn2oMykpOLriZUWuSj5Mc26CvkcpmgL5EJlanIo2', 'member'),
   ('user-admin', 'admin@example.com',
-   '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'admin')
+   '$2a$10$6mPtDP.kOXLWWbn2oMykpOLriZUWuSj5Mc26CvkcpmgL5EJlanIo2', 'admin')
 ON CONFLICT DO NOTHING;
